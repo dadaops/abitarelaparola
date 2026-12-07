@@ -3,6 +3,9 @@
 //   azione=contatto      prenotazione del posto (nome, cognome, email, cellulare, consenso)
 //   azione=pagamento     metodo di pagamento e ricevuta, subito o più tardi dal link personale
 //   azione=questionario  domande integrative, dopo la ricevuta
+// Con ISCRIZIONI_APERTE = false il modulo raccoglie solo i contatti di chi vuole essere avvisato
+// (stato «interesse») e rifiuta pagamento e domande. Le manifestazioni di interesse hanno un archivio a parte
+// (interessati/<codice>.json e interessati.csv), mai mescolato con le iscrizioni e i pagamenti.
 // GET ?azione=stato&id=…&chiave=… restituisce lo stato per il link personale; GET senza parametri lo stato del servizio.
 //
 // Ogni iscrizione ha un codice (ALP-…) e una chiave firmata con un segreto del server: solo chi ha il link
@@ -19,6 +22,7 @@ header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
 require __DIR__ . '/controllo-file.php';
+require __DIR__ . '/limiti.php';
 
 $config = is_file(__DIR__ . '/config.php') ? (require __DIR__ . '/config.php') : [];
 $googleUrl = (string)($config['google_url'] ?? '');
@@ -28,10 +32,12 @@ $recaptchaSegreto = (string)($config['recaptcha_secret'] ?? '');
 $recaptchaSoglia = (float)($config['recaptcha_soglia'] ?? 0.5);
 $cartellaDati = (string)($config['cartella_dati'] ?? '') ?: cartellaPredefinita((string)($config['nome_archivio'] ?? 'dati-iscrizioni'));
 
+// Da cambiare insieme a APERTE in iscrizione/index.html (vedi README).
+const ISCRIZIONI_APERTE = false;
 const MAX_FILE = 10 * 1024 * 1024;
 const IMPORTI = ['Bonifico' => '100', 'Carta del docente' => '122', 'Carta cultura' => '122'];
 // Ordine degli stati: un invio non riporta mai indietro un'iscrizione.
-const STATI = ['contatto' => 1, 'in_attesa_pagamento' => 2, 'ricevuta_inviata' => 3];
+const STATI = ['interesse' => 1, 'contatto' => 1, 'in_attesa_pagamento' => 2, 'ricevuta_inviata' => 3];
 const COLONNE = [
     'id', 'stato', 'aggiornato', 'evento', 'nome', 'cognome', 'email', 'telefono', 'consenso',
     'pagamento', 'importo', 'ricevuta_file', 'questionario',
@@ -39,6 +45,11 @@ const COLONNE = [
     'intolleranze', 'accompagnatore', 'note',
     'link_personale', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'pagina',
     'primo_contatto', 'inviato_a_google',
+];
+
+const COLONNE_INTERESSE = [
+    'id', 'aggiornato', 'nome', 'cognome', 'email', 'telefono', 'consenso',
+    'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'pagina', 'primo_contatto', 'inviato_a_google',
 ];
 
 // Cartella dell'archivio: accanto alla radice pubblica del sito (quindi non raggiungibile dal web) se
@@ -101,13 +112,13 @@ function cella(string $v): string
 
 function preparaCartella(string $cartella): void
 {
-    foreach (['ricevute', 'iscrizioni'] as $sotto) {
+    foreach (['ricevute', 'iscrizioni', 'interessati'] as $sotto) {
         if (!is_dir("$cartella/$sotto") && !mkdir("$cartella/$sotto", 0750, true) && !is_dir("$cartella/$sotto")) {
             rispondi(500, ['ok' => false, 'errore' => 'archivio non disponibile']);
         }
     }
     $htaccess = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n";
-    foreach ([$cartella, "$cartella/ricevute", "$cartella/iscrizioni"] as $c) {
+    foreach ([$cartella, "$cartella/ricevute", "$cartella/iscrizioni", "$cartella/interessati"] as $c) {
         if (!is_file("$c/.htaccess")) {
             file_put_contents("$c/.htaccess", $htaccess);
         }
@@ -117,9 +128,9 @@ function preparaCartella(string $cartella): void
     }
 }
 
-function leggiIscrizione(string $cartella, string $id): ?array
+function leggiIscrizione(string $cartella, string $id, string $archivio = 'iscrizioni'): ?array
 {
-    $file = "$cartella/iscrizioni/$id.json";
+    $file = "$cartella/$archivio/$id.json";
     if (!is_file($file)) {
         return null;
     }
@@ -129,9 +140,12 @@ function leggiIscrizione(string $cartella, string $id): ?array
 
 function salvaIscrizione(string $cartella, array $d): void
 {
-    file_put_contents("$cartella/iscrizioni/{$d['id']}.json", json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+    $interesse = $d['stato'] === 'interesse';
+    $archivio = $interesse ? 'interessati' : 'iscrizioni';
+    $colonne = $interesse ? COLONNE_INTERESSE : COLONNE;
+    file_put_contents("$cartella/$archivio/{$d['id']}.json", json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
 
-    $csv = "$cartella/iscrizioni.csv";
+    $csv = "$cartella/$archivio.csv";
     $nuovo = !is_file($csv);
     $fh = fopen($csv, 'ab');
     if ($fh === false || !flock($fh, LOCK_EX)) {
@@ -139,9 +153,9 @@ function salvaIscrizione(string $cartella, array $d): void
     }
     if ($nuovo) {
         fwrite($fh, "\xEF\xBB\xBF"); // BOM: Excel apre correttamente gli accenti
-        fputcsv($fh, COLONNE, ';', '"', '');
+        fputcsv($fh, $colonne, ';', '"', '');
     }
-    fputcsv($fh, array_map(fn($c) => cella((string)($d[$c] ?? '')), COLONNE), ';', '"', '');
+    fputcsv($fh, array_map(fn($c) => cella((string)($d[$c] ?? '')), $colonne), ';', '"', '');
     fflush($fh);
     flock($fh, LOCK_UN);
     fclose($fh);
@@ -264,7 +278,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // --- Richieste POST ------------------------------------------------------------------------------
+if (!origineAmmessa($_SERVER, $sito)) {
+    rispondi(403, ['ok' => false, 'errore' => 'richiesta non consentita']);
+}
+$aperte = (bool)($config['iscrizioni_aperte'] ?? ISCRIZIONI_APERTE);
 $azione = campo('azione', 20);
+if (!$aperte && ($azione === 'pagamento' || $azione === 'questionario')) {
+    rispondi(409, ['ok' => false, 'errore' => 'le iscrizioni non sono aperte']);
+}
 $adesso = (new DateTimeImmutable('now', new DateTimeZone('Europe/Rome')))->format('Y-m-d H:i:s');
 
 // Bot: campo trappola compilato o prenotazione inviata in pochi secondi. Rispondiamo ok senza salvare.
@@ -280,13 +301,23 @@ if (in_array($azione, ['contatto', 'pagamento', 'questionario'], true)
 preparaCartella($cartellaDati);
 $file = null;
 
+// Limiti contati prima di salvare o inviare email: per indirizzo IP, per destinatario e in totale.
+// Il limite per IP è largo perché una scuola intera può uscire dallo stesso indirizzo.
+$regole = [['ip:' . indirizzoClient($_SERVER), 40, 3600], ['tutti', 500, 86400]];
+if ($azione === 'contatto') {
+    $regole[] = ['email:' . mb_strtolower(campo('email', 200)), 5, 86400];
+}
+if (!consumaLimite("$cartellaDati/limiti", $regole)) {
+    rispondi(429, ['ok' => false, 'errore' => 'troppi invii: riprova più tardi']);
+}
+
 if ($azione === 'contatto') {
     // Una persona che torna indietro e corregge i contatti mantiene lo stesso codice.
     $id = campo('id', 40);
-    $d = ($id !== '' && hash_equals(chiave($id), campo('chiave', 64))) ? leggiIscrizione($cartellaDati, $id) : null;
+    $d = ($id !== '' && hash_equals(chiave($id), campo('chiave', 64))) ? leggiIscrizione($cartellaDati, $id, $aperte ? 'iscrizioni' : 'interessati') : null;
     if ($d === null) {
         $id = 'ALP-' . strtoupper(bin2hex(random_bytes(8)));
-        $d = ['id' => $id, 'stato' => 'contatto', 'primo_contatto' => $adesso];
+        $d = ['id' => $id, 'stato' => $aperte ? 'contatto' : 'interesse', 'primo_contatto' => $adesso];
         foreach (['utm_source', 'utm_medium', 'utm_campaign'] as $c) {
             $d[$c] = campo($c, 100);
         }
@@ -299,15 +330,18 @@ if ($azione === 'contatto') {
     $d['telefono'] = campo('telefono', 40);
     $d['consenso'] = campo('consenso') === 'si' ? 'si, ' . $adesso : '';
     $errori = [];
-    if (mb_strlen($d['nome']) < 2) $errori[] = 'nome';
-    if (mb_strlen($d['cognome']) < 2) $errori[] = 'cognome';
+    // Nome e cognome vengono ripetuti nelle email di conferma: niente indirizzi web né codice
+    if (mb_strlen($d['nome']) < 2 || sembraLinkOCodice($d['nome'])) $errori[] = 'nome';
+    if (mb_strlen($d['cognome']) < 2 || sembraLinkOCodice($d['cognome'])) $errori[] = 'cognome';
     if (!filter_var($d['email'], FILTER_VALIDATE_EMAIL)) $errori[] = 'email';
-    if (strlen(preg_replace('/\D/', '', $d['telefono'])) < 8) $errori[] = 'cellulare';
+    if (($aperte || $d['telefono'] !== '') && (strlen(preg_replace('/\D/', '', $d['telefono'])) < 8 || !preg_match('~^[+0-9 ().\/-]+$~', $d['telefono']))) {
+        $errori[] = 'cellulare';
+    }
     if ($d['consenso'] === '') $errori[] = 'consenso';
     if ($errori) {
         rispondi(422, ['ok' => false, 'errore' => 'dati mancanti: ' . implode(', ', $errori)]);
     }
-    $d['link_personale'] = $sito . '/iscrizione/?c=' . $d['id'] . '&k=' . chiave($d['id']);
+    $d['link_personale'] = $aperte ? $sito . '/iscrizione/?c=' . $d['id'] . '&k=' . chiave($d['id']) : '';
 } elseif ($azione === 'pagamento') {
     $d = iscrizioneAutorizzata($cartellaDati, campo('id', 40), campo('chiave', 64));
     $pagamento = campo('pagamento', 40);

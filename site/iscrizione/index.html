@@ -1,29 +1,20 @@
 <!doctype html>
 <html lang="it">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LQWW7TVVDQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LQWW7TVVDQ');
-</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Iscrizione – Abitare la parola, 7–8 novembre 2026, Palermo</title>
-<meta name="description" content="Prenota il tuo posto al corso di formazione Abitare la parola: Palermo, 7–8 novembre 2026. Bastano 30 secondi, pagabile con Carta del Docente.">
-<meta name="robots" content="noindex, follow">
+<title>Il prossimo appuntamento – Abitare la parola</title>
+<meta name="description" content="Lascia i tuoi contatti: ti avvisiamo appena apriamo le iscrizioni al prossimo appuntamento di Abitare la parola.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#126644">
 <link rel="canonical" href="__SITE_URL__/iscrizione/">
 <meta property="og:site_name" content="Abitare la parola">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Prenota il tuo posto – Abitare la parola, Palermo 7–8 novembre 2026">
-<meta property="og:description" content="Corso di formazione con Città, Salonia e Rondoni. Pagabile con Carta del Docente, posti limitati.">
+<meta property="og:title" content="Il prossimo appuntamento – Abitare la parola">
+<meta property="og:description" content="Ti avvisiamo appena apriamo le iscrizioni. Nessun pagamento, nessun impegno.">
 <meta property="og:url" content="__SITE_URL__/iscrizione/">
-<meta property="og:image" content="__SITE_URL__/assets/anteprima.jpg">
+<meta property="og:image" content="__SITE_URL__/assets/anteprima-sito.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -149,29 +140,43 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 .riepilogo-box a{color:#fff}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .caricamento{padding:40px 0;text-align:center;color:var(--testo-2)}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--verde);border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(35,35,35,.2)}
+.cookie p{margin:0 0 14px;font-size:15px;line-height:1.5;padding-right:36px}
+.cookie .scelte{display:flex;gap:10px}
+.cookie button{font:inherit;font-weight:700;min-height:48px;border-radius:999px;cursor:pointer}
+.cookie .scelte button{flex:1;border:2px solid var(--verde);background:var(--verde);color:#fff}
+.cookie .chiudi{position:absolute;top:8px;right:8px;width:44px;border:0;background:none;font-size:24px;color:var(--testo-2)}
 </style>
 </head>
-<body>
+<body data-radice="../">
 
-<div class="banda">Posti limitati · <strong data-countdown>Iscrizioni entro mercoledì 28 ottobre 2026</strong></div>
+<div class="banda" data-solo="iscrizioni" hidden>Posti limitati · <strong data-countdown>Iscrizioni entro mercoledì 28 ottobre 2026</strong></div>
 
 <header class="header">
 <div class="header-inner">
 <a class="brand" href="../">Abitare la parola</a>
-<a class="torna" href="../" data-posizione="form_header">← Torna alla presentazione</a>
+<a class="torna" href="../" data-posizione="form_header">← Torna al sito</a>
 </div>
 </header>
 
 <main class="layout">
 <div class="colonna-form">
-<p class="occhiello">Corso di formazione · 7–8 novembre 2026 · Palermo</p>
-<h1 id="titolo-pagina">Prenota il tuo posto</h1>
-<p class="intro" id="intro-pagina">Due giornate con Giuseppe Città, Giovanni Salonia e Davide Rondoni. Prenoti in 30 secondi, poi scegli come pagare.</p>
-<ul class="vantaggi" id="vantaggi">
+<p class="occhiello" data-solo="interesse">Il prossimo appuntamento</p>
+<p class="occhiello" data-solo="iscrizioni" hidden>Corso di formazione · 7–8 novembre 2026 · Palermo</p>
+<h1 id="titolo-pagina">Sii tra i primi a saperlo</h1>
+<p class="intro" id="intro-pagina">Stiamo preparando il prossimo incontro di Abitare la parola. Lascia i contatti: ti scriviamo appena apriamo le iscrizioni.</p>
+<div id="vantaggi">
+<ul class="vantaggi" data-solo="interesse">
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>30 secondi</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nessun pagamento</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nessun impegno</li>
+</ul>
+<ul class="vantaggi" data-solo="iscrizioni" hidden>
 <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagabile con Carta del Docente</li>
 <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Attestato di formazione</li>
 <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pranzo, workshop e visita inclusi</li>
 </ul>
+</div>
 
 <div class="card">
 <div class="avviso errore" id="avviso-errore" role="alert" hidden></div>
@@ -192,8 +197,10 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 
 <!-- FASE 1: contatti -->
 <form class="schermata" id="s-contatti" novalidate data-fase="1" data-nome="Prenota il posto">
-<h2>Prenota il posto</h2>
-<p class="sottotitolo">Nessun pagamento in questo passaggio.</p>
+<h2 data-solo="interesse">Avvisami</h2>
+<h2 data-solo="iscrizioni" hidden>Prenota il posto</h2>
+<p class="sottotitolo" data-solo="iscrizioni" hidden>Nessun pagamento in questo passaggio.</p>
+<p class="sottotitolo" data-solo="interesse">Non è un’iscrizione: ci serve solo per scriverti.</p>
 <div class="griglia">
 <div class="campo">
 <label for="nome">Nome</label>
@@ -212,28 +219,42 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 <span class="msg-errore">Controlla l’indirizzo email</span>
 </div>
 <div class="campo intera">
-<label for="telefono">Cellulare</label>
-<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="es. 333 123 4567" required>
+<label for="telefono">Cellulare <span class="facoltativo" data-solo="interesse">(facoltativo)</span></label>
+<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="es. 333 123 4567">
 <span class="msg-errore">Inserisci un numero di cellulare valido</span>
 </div>
 <div class="intera">
 <div class="consenso-box" id="box-consenso">
 <input type="checkbox" id="consenso" name="consenso" value="si" required>
-<label for="consenso">Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità indicate.</label>
+<label for="consenso"><span data-solo="interesse">Ho letto l’informativa e acconsento a essere contattato sul prossimo appuntamento di Abitare la parola.</span><span data-solo="iscrizioni" hidden>Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità indicate.</span></label>
 </div>
-<span class="msg-errore" style="margin-top:6px">Per prenotare serve il consenso al trattamento dei dati</span>
+<span class="msg-errore" style="margin-top:6px">Per continuare serve il consenso</span>
 <details class="informativa">
-<summary>Leggi l’informativa (Art. 13 GDPR)</summary>
-<p>I dati raccolti tramite questo modulo verranno trattati esclusivamente per le finalità legate all’iscrizione, all’organizzazione e alla gestione del corso di formazione, in conformità al Regolamento UE 2016/679 (GDPR). Il conferimento dei dati è obbligatorio per completare l’iscrizione. I dati non saranno comunicati a terzi né diffusi. In ogni momento potrai esercitare i tuoi diritti (accesso, rettifica, cancellazione) scrivendo a: <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a>.</p>
-<p>Titolare del trattamento: Centro di Poesia Contemporanea Catania.</p>
+<summary>Come usiamo i tuoi dati</summary>
+<p>Titolare: Centro di Poesia Contemporanea Catania. Usiamo i dati solo per quanto indicato qui sopra, con il tuo consenso; li ricevono i fornitori tecnici del sito (Tophost, Google). Puoi revocare il consenso o chiedere la cancellazione scrivendo a <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a>. <a href="../privacy/" target="_blank">Informativa completa</a>.</p>
 </details>
 </div>
 </div>
 <div class="azioni">
-<button type="submit" class="btn btn-primario">Prenota e scegli come pagare →</button>
+<button type="submit" class="btn btn-primario"><span data-solo="interesse">Avvisami quando si apre →</span><span data-solo="iscrizioni" hidden>Prenota e scegli come pagare →</span></button>
 </div>
-<p class="rassicura">Ti scriveremo solo per l’iscrizione e l’organizzazione del corso.</p>
+<p class="rassicura" data-solo="interesse">Ti scriveremo solo per il prossimo appuntamento.</p>
+<p class="rassicura" data-solo="iscrizioni" hidden>Ti scriveremo solo per l’iscrizione e l’organizzazione del corso.</p>
 </form>
+
+<!-- Lista d’interesse: conferma -->
+<div class="schermata" id="s-grazie">
+<div class="esito">
+<div class="icona"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><strong>Fatto, grazie!</strong><p>Ti scriveremo appena apriamo le iscrizioni.</p></div>
+</div>
+<h2>Intanto</h2>
+<p class="sottotitolo">Conosci qualcuno a cui interesserebbe? Passa la voce.</p>
+<div class="bottoni">
+<a class="btn btn-primario" style="margin-left:0" id="invita-interesse" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a>
+<a class="btn btn-secondario" href="../edizione-2026/">Rivivi la prima edizione</a>
+</div>
+</div>
 
 <!-- FASE 2: pagamento -->
 <form class="schermata" id="s-pagamento" novalidate data-fase="2" data-nome="Pagamento">
@@ -414,8 +435,18 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 </div>
 </div>
 
-<aside class="colonna-info" aria-label="Il corso in breve">
-<div class="riepilogo-box">
+<aside class="colonna-info" aria-label="In breve">
+<div class="riepilogo-box" data-solo="interesse">
+<h2>La prima edizione</h2>
+<picture><img src="../assets/foto/cortile-s.webp" width="720" height="480" alt="Un gruppo di partecipanti nel cortile di Palazzo Butera" style="width:100%;height:auto;border-radius:14px"></picture>
+<dl>
+<div><dt>Quando</dt><dd>7 e 8 novembre 2026, Palermo</dd></div>
+<div><dt>Con</dt><dd>Giuseppe Città, Giovanni Salonia, Davide Rondoni</dd></div>
+<div><dt>Come è andata</dt><dd>15 su 18 al questionario: soddisfazione alta o molto alta</dd></div>
+</dl>
+<a href="../edizione-2026/" data-posizione="form_info" style="font-weight:600">Racconto e foto</a>
+</div>
+<div class="riepilogo-box" data-solo="iscrizioni" hidden>
 <h2>Il corso in breve</h2>
 <dl>
 <div><dt>Quando</dt><dd>Sabato 7 e domenica 8 novembre 2026</dd></div>
@@ -432,23 +463,27 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 
 <footer style="border-top:1px solid var(--bordo);padding:32px 24px">
 <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;line-height:1.5;color:var(--testo-2)">
-<span>Abitare la parola: il linguaggio come forma dell’umano · 7–8 novembre 2026, Palermo</span>
-<span>A cura del Centro di Poesia Contemporanea Catania · <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a></span>
+<span>Abitare la parola: il linguaggio come forma dell’umano</span>
+<span>A cura del Centro di Poesia Contemporanea Catania · <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a> · <a href="../privacy/">Privacy e cookie</a> · <button type="button" data-cookie style="font:inherit;background:none;border:0;padding:0;color:#126644;text-decoration:underline;cursor:pointer">Preferenze cookie</button></span>
 </div>
 </footer>
 
+<script src="../assets/js/sito.js"></script>
 <script>
 (function () {
   // Configurazione
+  // Interruttore del funnel. false = lista d'interesse (solo i contatti); true = prenotazione, pagamento e domande.
+  // Va cambiato insieme a ISCRIZIONI_APERTE in api/iscrizione.php, aggiornando date, quote, IBAN ed email (README).
+  var APERTE = false;
   var ENDPOINT = '../api/iscrizione.php';
   var CHIUSURA = new Date('2026-10-28T23:59:59+01:00'); // chiude le nuove prenotazioni; il link personale resta valido
-  var CHIAVE_LOCALE = 'abitarelaparola-iscrizione-v2';
+  var CHIAVE_LOCALE = 'abitarelaparola-iscrizione-v3';
   var MAX_FILE = 10 * 1024 * 1024;
   var SITO = '__SITE_URL__';
   var RECAPTCHA = '__RECAPTCHA_SITE_KEY__'; // chiave pubblica reCAPTCHA v3, inserita durante la pubblicazione
 
   var $ = function (id) { return document.getElementById(id); };
-  var schermate = ['s-caricamento', 's-chiuso', 's-contatti', 's-pagamento', 's-questionario', 's-attesa', 's-fine'];
+  var schermate = ['s-caricamento', 's-chiuso', 's-grazie', 's-contatti', 's-pagamento', 's-questionario', 's-attesa', 's-fine'];
   var stato = { id: null, chiave: null, nome: '', email: '', pagamento: '', ricevuta: false, questionario: false };
   var fileRicevuta = null;
   var inizio = Date.now();
@@ -461,8 +496,9 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
     referrer: document.referrer || ''
   };
 
-  function evento(nome, p) { if (typeof gtag === 'function') gtag('event', nome, p || {}); }
-  function chiusa() { return Date.now() > CHIUSURA.getTime() && !params.has('anteprima'); }
+  var evento = window.evento || function () {};
+  function chiusa() { return APERTE && Date.now() > CHIUSURA.getTime() && !params.has('anteprima'); }
+  [].forEach.call(document.querySelectorAll('[data-solo]'), function (el) { el.hidden = (el.getAttribute('data-solo') === 'iscrizioni') !== APERTE; });
 
   // Conto alla rovescia
   (function () {
@@ -500,13 +536,17 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
   function mostra(id, silenzioso) {
     schermate.forEach(function (s) { $(s).classList.toggle('attiva', s === id); });
     var el = $(id);
-    var fase = +(el.getAttribute('data-fase') || 0);
+    var fase = APERTE ? +(el.getAttribute('data-fase') || 0) : 0;
     [].forEach.call(document.querySelectorAll('.fasi span'), function (b, i) { b.classList.toggle('fatto', i < fase); });
     document.querySelector('.fasi').hidden = !fase;
     $('fase-testo').textContent = fase ? 'Passo ' + fase + ' di 3 · ' + el.getAttribute('data-nome') : '';
     var dopoContatti = id !== 's-contatti' && id !== 's-caricamento' && id !== 's-chiuso';
+    if (id === 's-grazie') {
+      $('titolo-pagina').textContent = 'Ci sentiamo presto' + (stato.nome ? ', ' + stato.nome : '') + '!';
+      $('intro-pagina').textContent = 'I tuoi contatti sono nel nostro elenco per il prossimo appuntamento.';
+    }
     $('vantaggi').hidden = dopoContatti;
-    if (stato.nome && dopoContatti) {
+    if (APERTE && stato.nome && dopoContatti) {
       $('titolo-pagina').textContent = id === 's-fine' ? 'Ci vediamo a Palermo, ' + stato.nome + '!' : 'Ciao ' + stato.nome + ',';
       $('intro-pagina').textContent = id === 's-pagamento' ? 'il tuo posto è prenotato. Ora scegli come pagare la quota.'
         : id === 's-questionario' ? 'grazie per esserti iscritta/o.'
@@ -518,14 +558,17 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 
   // --- reCAPTCHA v3 (invisibile) ---------------------------------------------
   var recaptchaAttivo = /^[A-Za-z0-9_-]{30,60}$/.test(RECAPTCHA);
-  if (recaptchaAttivo) {
+  var recaptchaCaricato = false;
+  function caricaRecaptcha() {
+    if (!recaptchaAttivo || recaptchaCaricato) return;
+    recaptchaCaricato = true;
     var sc = document.createElement('script');
     sc.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA;
     sc.async = true;
     document.head.appendChild(sc);
-  } else {
-    $('nota-recaptcha').hidden = true;
   }
+  if (!recaptchaAttivo) $('nota-recaptcha').hidden = true;
+  document.querySelector('.card').addEventListener('focusin', caricaRecaptcha);
   function tokenRecaptcha(azione) {
     if (!recaptchaAttivo) return Promise.resolve('');
     return new Promise(function (ok) {
@@ -542,6 +585,7 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
 
   // --- Chiamate al server ----------------------------------------------------
   function chiama(dati, file) {
+    caricaRecaptcha();
     return tokenRecaptcha(dati.azione).then(function (token) { return invia(dati, file, token); });
   }
   function invia(dati, file, token) {
@@ -568,8 +612,8 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
   }
   function occupato(btn, si, testo) {
     btn.disabled = si;
-    if (si) { btn.dataset.testo = btn.textContent; btn.textContent = testo || 'Invio in corso…'; }
-    else if (btn.dataset.testo) btn.textContent = btn.dataset.testo;
+    if (si) { btn.dataset.testo = btn.innerHTML; btn.textContent = testo || 'Invio in corso…'; }
+    else if (btn.dataset.testo) btn.innerHTML = btn.dataset.testo;
   }
 
   // --- Validazione -----------------------------------------------------------
@@ -601,7 +645,7 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
     nome: function (v) { return v.length >= 2; },
     cognome: function (v) { return v.length >= 2; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
-    telefono: function (v) { return v.replace(/\D/g, '').length >= 8 && /^[+\d\s().\/-]+$/.test(v); }
+    telefono: function (v) { return (!APERTE && !v) || (v.replace(/\D/g, '').length >= 8 && /^[+\d\s().\/-]+$/.test(v)); }
   };
   function valida(input) {
     var ok = REGOLE[input.name](input.value.trim());
@@ -644,10 +688,19 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
     $('box-consenso').classList.toggle('errore', !consenso);
     if (!ok || !consenso) { evento('form_errore', { passo: 1 }); primoErrore(this); return; }
     var btn = this.querySelector('[type=submit]');
-    occupato(btn, true, 'Prenotazione in corso…');
+    occupato(btn, true, APERTE ? 'Prenotazione in corso…' : 'Invio in corso…');
     var dati = { azione: 'contatto', consenso: 'si' };
     ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) { dati[k] = $(k).value.trim(); });
     chiama(dati).then(function (j) {
+      if (!APERTE) {
+        // Lista d'interesse: finito qui, nel browser non restano dati
+        stato.nome = dati.nome;
+        try { localStorage.removeItem(CHIAVE_LOCALE); } catch (e) {}
+        evento('generate_lead', { lead_source: 'lista_interesse' });
+        occupato(btn, false);
+        mostra('s-grazie');
+        return;
+      }
       stato.id = j.id; stato.chiave = j.chiave; stato.nome = dati.nome; stato.email = dati.email;
       salvaLocale();
       evento('generate_lead', { lead_source: 'modulo_iscrizione' });
@@ -803,6 +856,8 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
     $('invita').href = 'https://wa.me/?text=' + encodeURIComponent('Mi sono iscritta/o ad «Abitare la parola», corso di formazione a Palermo il 7–8 novembre con Città, Salonia e Rondoni. Si paga anche con la Carta del Docente: ' + invito);
     $('calendario').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Abitare la parola – Corso di formazione') + '&dates=20261107T090000Z/20261108T170000Z&location=' + encodeURIComponent('Camplus Normanni, via dei Benedettini 5, Palermo') + '&details=' + encodeURIComponent('Sabato 7: giornata di studi al Camplus Normanni (10–18). Domenica 8: Palazzo Butera, via Butera 8 (turno comunicato dagli organizzatori). ' + SITO + '/');
   }
+  $('invita-interesse').href = 'https://wa.me/?text=' + encodeURIComponent('Abitare la parola: stanno preparando il prossimo appuntamento. Si può chiedere di essere avvisati: ' + SITO + '/?utm_source=whatsapp&utm_medium=passaparola&utm_campaign=interesse');
+  $('invita-interesse').addEventListener('click', function () { evento('invito_collega', {}); });
   $('invita').addEventListener('click', function () { evento('invito_collega', {}); });
   $('calendario').addEventListener('click', function () { evento('aggiungi_calendario', {}); });
   [].forEach.call(document.querySelectorAll('.copia'), function (btn) {
@@ -834,7 +889,7 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
     ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) { $(k).value = locale.bozza[k] || ''; });
     $('consenso').checked = !!locale.bozza.consenso;
   }
-  if (params.get('c') && params.get('k')) {
+  if (APERTE && params.get('c') && params.get('k')) {
     // Link personale (dall'email o dalla pagina di attesa): lo stato viene dal server
     mostra('s-caricamento', true);
     fetch(ENDPOINT + '?azione=stato&id=' + encodeURIComponent(params.get('c')) + '&chiave=' + encodeURIComponent(params.get('k')))
@@ -845,7 +900,7 @@ details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);mi
         riprendi({ id: params.get('c'), chiave: params.get('k'), nome: j.nome, email: j.email, pagamento: j.pagamento, ricevuta: j.ricevuta, questionario: j.questionario });
       })
       .catch(function (err) { mostra(chiusa() ? 's-chiuso' : 's-contatti', true); mostraErrore(err); });
-  } else if (locale && locale.stato && locale.stato.id && locale.stato.chiave) {
+  } else if (APERTE && locale && locale.stato && locale.stato.id && locale.stato.chiave) {
     $('avviso-ripresa').hidden = false;
     riprendi(locale.stato);
   } else {

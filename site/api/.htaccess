@@ -1,0 +1,9 @@
+# L'unico punto di ingresso è iscrizione.php
+<FilesMatch "^(config|limiti|controllo-file|\..*)\.php$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>
+</FilesMatch>

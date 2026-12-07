@@ -11,10 +11,13 @@
  *
  * Ogni iscrizione ha un codice (ALP-…) e una sola riga, aggiornata a ogni passo:
  *   contatto → in_attesa_pagamento → ricevuta_inviata → confermato (lo scrivete voi dopo aver verificato il pagamento).
+ * A iscrizioni chiuse il modulo raccoglie solo chi vuole essere avvisato: va nel foglio «Interessati»,
+ * separato da «Iscrizioni», dove ci sono solo prenotazioni e pagamenti.
  * Uno stato scritto a mano (confermato, annullato…) non viene mai sovrascritto dal modulo.
  */
 
 const NOME_FOGLIO = 'Iscrizioni';
+const NOME_FOGLIO_INTERESSE = 'Interessati';
 const NOME_CARTELLA = 'Abitare la parola – ricevute di pagamento';
 const SCADENZA = new Date('2026-10-28T23:59:59+01:00');
 const SCADENZA_TESTO = 'mercoledì 28 ottobre';
@@ -53,6 +56,21 @@ const COLONNE = [
   ['referrer', 'Pagina di provenienza'],
   ['primo_contatto', 'Primo contatto'],
 ];
+const COLONNE_INTERESSE = [
+  ['id', 'Codice'],
+  ['aggiornato', 'Ultimo aggiornamento'],
+  ['nome', 'Nome'],
+  ['cognome', 'Cognome'],
+  ['email', 'Email'],
+  ['telefono', 'Telefono'],
+  ['consenso', 'Consenso privacy'],
+  ['email_inviate', 'Email inviate'],
+  ['utm_source', 'Provenienza (utm_source)'],
+  ['utm_medium', 'Mezzo (utm_medium)'],
+  ['utm_campaign', 'Campagna (utm_campaign)'],
+  ['referrer', 'Pagina di provenienza'],
+  ['primo_contatto', 'Primo contatto'],
+];
 const STATI_MODULO = { contatto: 1, in_attesa_pagamento: 2, ricevuta_inviata: 3 };
 
 function configura() {
@@ -68,6 +86,11 @@ function configura() {
     regolaColore_(stato, 'ricevuta_inviata', '#FFF4CC'),
     regolaColore_(stato, 'in_attesa_pagamento', '#FCE4EC'),
   ]);
+
+  const interessati = ss.getSheetByName(NOME_FOGLIO_INTERESSE) || ss.insertSheet(NOME_FOGLIO_INTERESSE, 1);
+  interessati.getRange(1, 1, 1, COLONNE_INTERESSE.length).setValues([COLONNE_INTERESSE.map(c => c[1])])
+    .setFontWeight('bold').setBackground('#D5075E').setFontColor('#ffffff');
+  interessati.setFrozenRows(1);
 
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('TOKEN')) {
@@ -117,10 +140,14 @@ function doPost(e) {
 
 // Aggiorna (o crea) la riga dell'iscrizione: i campi vuoti non cancellano quelli già presenti.
 function scriviRiga_(dati) {
-  const foglio = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(NOME_FOGLIO);
+  const interesse = dati.stato === 'interesse';
+  const colonne = interesse ? COLONNE_INTERESSE : COLONNE;
+  const nome = interesse ? NOME_FOGLIO_INTERESSE : NOME_FOGLIO;
+  const foglio = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(nome);
+  if (!foglio) throw new Error('Manca il foglio ' + nome + ': esegui configura');
   const n = trovaRiga_(foglio, dati.id);
-  const esistente = n ? foglio.getRange(n, 1, 1, COLONNE.length).getValues()[0] : COLONNE.map(() => '');
-  const valori = COLONNE.map(function (c, i) {
+  const esistente = n ? foglio.getRange(n, 1, 1, colonne.length).getValues()[0] : colonne.map(() => '');
+  const valori = colonne.map(function (c, i) {
     const nuovo = dati[c[0]];
     if (c[0] === 'stato') {
       const attuale = String(esistente[i] || '');
@@ -132,20 +159,28 @@ function scriviRiga_(dati) {
     return nuovo === undefined || nuovo === null || nuovo === '' ? esistente[i] : pulisci_(nuovo);
   });
   if (n) {
-    foglio.getRange(n, 1, 1, COLONNE.length).setValues([valori]);
-    return { foglio: foglio, numero: n, valori: valori };
+    foglio.getRange(n, 1, 1, colonne.length).setValues([valori]);
+    return { foglio: foglio, numero: n, valori: valori, colonne: colonne };
   }
   foglio.appendRow(valori);
-  return { foglio: foglio, numero: foglio.getLastRow(), valori: valori };
+  return { foglio: foglio, numero: foglio.getLastRow(), valori: valori, colonne: colonne };
 }
 
 // --- Email -----------------------------------------------------------------------------------
 
 function inviaEmailDelPasso_(riga, evento) {
-  const r = oggetto_(riga.valori);
+  const r = oggetto_(riga.valori, riga.colonne);
+  if (riga.colonne === COLONNE_INTERESSE) {
+    inviaUnaVolta_(riga, 'interesse', 'Ti avviseremo – Abitare la parola', [
+      'Ciao ' + html_(r.nome) + ',',
+      'abbiamo registrato la tua richiesta: ti scriveremo appena apriamo le iscrizioni al prossimo appuntamento di <b>Abitare la parola</b>.',
+      'Se non hai fatto tu questa richiesta, o non vuoi più essere contattato, rispondi a questa email e cancelliamo i tuoi dati.',
+    ]);
+    return;
+  }
   if (evento === 'pagamento' && r.stato === 'in_attesa_pagamento') {
     inviaUnaVolta_(riga, 'prenotazione', 'Il tuo posto è prenotato – completa il pagamento', [
-      'Ciao ' + r.nome + ',',
+      'Ciao ' + html_(r.nome) + ',',
       'il tuo posto ad <b>Abitare la parola</b> (Palermo, 7–8 novembre 2026) è prenotato.',
       'Per confermarlo, completa il pagamento e carica la ricevuta entro <b>' + SCADENZA_TESTO + '</b>.',
       istruzioniPagamento_(r),
@@ -154,7 +189,7 @@ function inviaEmailDelPasso_(riga, evento) {
   }
   if (evento === 'pagamento' && r.stato === 'ricevuta_inviata' && r.questionario !== 'si') {
     inviaUnaVolta_(riga, 'ricevuta', 'Ricevuta arrivata – ultimo passo per la tua iscrizione', [
-      'Ciao ' + r.nome + ',',
+      'Ciao ' + html_(r.nome) + ',',
       'abbiamo ricevuto la tua ricevuta: la verifichiamo e ti confermiamo il posto.',
       'Se non l’hai già fatto, rispondi a sei domande veloci: ci servono per organizzare laboratori, pranzo e turni a Palazzo Butera.',
       bottone_(r.link_personale, 'Rispondi alle domande'),
@@ -175,8 +210,8 @@ function promemoria() {
     if (r.stato !== 'contatto' && r.stato !== 'in_attesa_pagamento') return;
     const primo = r.primo_contatto instanceof Date ? r.primo_contatto : new Date(String(r.primo_contatto).replace(' ', 'T') + '+01:00');
     if (isNaN(primo) || primo.getTime() > limite) return;
-    inviaUnaVolta_({ foglio: foglio, numero: i + 2, valori: valori }, 'promemoria', 'Il tuo posto ad Abitare la parola ti aspetta', [
-      'Ciao ' + r.nome + ',',
+    inviaUnaVolta_({ foglio: foglio, numero: i + 2, valori: valori, colonne: COLONNE }, 'promemoria', 'Il tuo posto ad Abitare la parola ti aspetta', [
+      'Ciao ' + html_(r.nome) + ',',
       'hai iniziato l’iscrizione ad <b>Abitare la parola</b> (Palermo, 7–8 novembre 2026) ma non abbiamo ancora ricevuto il pagamento.',
       'Le iscrizioni chiudono <b>' + SCADENZA_TESTO + '</b> e i posti sono limitati.',
       r.pagamento ? istruzioniPagamento_(r) : 'Puoi pagare con bonifico (100 €) oppure con Carta del Docente o Carta Cultura (122 €).',
@@ -186,7 +221,7 @@ function promemoria() {
 }
 
 function inviaUnaVolta_(riga, tipo, oggettoEmail, paragrafi) {
-  const r = oggetto_(riga.valori);
+  const r = oggetto_(riga.valori, riga.colonne);
   const inviate = String(r.email_inviate || '');
   if (!r.email || inviate.split(', ').some(v => v.indexOf(tipo + ' ') === 0)) return;
   const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#232323;max-width:560px">' +
@@ -194,7 +229,7 @@ function inviaUnaVolta_(riga, tipo, oggettoEmail, paragrafi) {
     '<p style="color:#3F4A44;font-size:14px">Per qualsiasi domanda rispondi a questa email.<br>' +
     'Abitare la parola · Centro di Poesia Contemporanea Catania</p></div>';
   MailApp.sendEmail({ to: r.email, subject: oggettoEmail, htmlBody: html, name: NOME_MITTENTE, replyTo: EMAIL_RISPOSTE });
-  const colonna = COLONNE.findIndex(c => c[0] === 'email_inviate') + 1;
+  const colonna = riga.colonne.findIndex(c => c[0] === 'email_inviate') + 1;
   const timbro = tipo + ' ' + Utilities.formatDate(new Date(), 'Europe/Rome', 'dd/MM HH:mm');
   riga.foglio.getRange(riga.numero, colonna).setValue(inviate ? inviate + ', ' + timbro : timbro);
 }
@@ -202,7 +237,7 @@ function inviaUnaVolta_(riga, tipo, oggettoEmail, paragrafi) {
 function istruzioniPagamento_(r) {
   if (r.pagamento === 'Bonifico') {
     return '<p style="background:#F2F7F4;padding:14px;border-radius:10px">Bonifico di <b>100 €</b> a <b>Centro di Poesia Contemporanea di Catania</b><br>' +
-      'IBAN <b>IT94E0306967684510718988465</b><br>Causale: Iscrizione corso di formazione Abitare la parola – ' + r.nome + ' ' + r.cognome + '</p>';
+      'IBAN <b>IT94E0306967684510718988465</b><br>Causale: Iscrizione corso di formazione Abitare la parola – ' + html_(r.nome) + ' ' + html_(r.cognome) + '</p>';
   }
   return '<p style="background:#F2F7F4;padding:14px;border-radius:10px">Genera un buono da <b>122 €</b> sulla piattaforma ' +
     (r.pagamento === 'Carta cultura' ? 'Carta Cultura' : 'Carta del Docente') + ' con ambito <b>Formazione e aggiornamento</b> e bene ' +
@@ -220,9 +255,9 @@ function installaPromemoria_() {
   ScriptApp.newTrigger('promemoria').timeBased().everyDays(1).atHour(10).inTimezone('Europe/Rome').create();
 }
 
-function oggetto_(valori) {
+function oggetto_(valori, colonne) {
   const o = {};
-  COLONNE.forEach((c, i) => { o[c[0]] = valori[i]; });
+  (colonne || COLONNE).forEach((c, i) => { o[c[0]] = valori[i]; });
   return o;
 }
 
@@ -246,6 +281,11 @@ function cartellaRicevute_() {
 
 function regolaColore_(intervallo, testo, colore) {
   return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(testo).setBackground(colore).setRanges([intervallo]).build();
+}
+
+// Un valore scritto dall'utente non deve diventare codice HTML nelle email.
+function html_(v) {
+  return String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
 
 // Testo semplice: un valore che inizia con = + - @ non deve diventare una formula.
