@@ -74,6 +74,7 @@ figcaption{margin-top:10px;font-size:14px;color:var(--testo-2)}
 
 .galleria{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;grid-auto-flow:dense}
 .galleria .larga{grid-column:span 2;grid-row:span 2}
+.galleria .ampia{grid-column:span 2}
 .galleria .intera{grid-column:1/-1}
 .galleria .intera img{aspect-ratio:21/9}
 .galleria a{display:block;height:100%;border-radius:16px;overflow:hidden;background:var(--sfondo-2)}
