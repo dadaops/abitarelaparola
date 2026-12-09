@@ -4,4 +4,16 @@
     <loc>__SITE_URL__/</loc>
     <lastmod>__LASTMOD__</lastmod>
   </url>
+  <url>
+    <loc>__SITE_URL__/edizione-2026/</loc>
+    <lastmod>__LASTMOD__</lastmod>
+  </url>
+  <url>
+    <loc>__SITE_URL__/iscrizione/</loc>
+    <lastmod>__LASTMOD__</lastmod>
+  </url>
+  <url>
+    <loc>__SITE_URL__/privacy/</loc>
+    <lastmod>__LASTMOD__</lastmod>
+  </url>
 </urlset>

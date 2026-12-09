@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il prossimo appuntamento – Abitare la parola</title>
+<meta name="description" content="Lascia i tuoi contatti: ti avvisiamo appena apriamo le iscrizioni al prossimo appuntamento di Abitare la parola.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#126644">
+<link rel="canonical" href="__SITE_URL__/iscrizione/">
+<meta property="og:site_name" content="Abitare la parola">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il prossimo appuntamento – Abitare la parola">
+<meta property="og:description" content="Ti avvisiamo appena apriamo le iscrizioni. Nessun pagamento, nessun impegno.">
+<meta property="og:url" content="__SITE_URL__/iscrizione/">
+<meta property="og:image" content="__SITE_URL__/assets/anteprima-sito.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=DM+Sans:opsz,wght@9..40,100..1000&amp;display=swap">
+<style>
+:root{--verde:#126644;--verde-chiaro:#D5E3DA;--verde-medio:#5A8A70;--verde-tenue:#F2F7F4;--magenta:#D5075E;--testo:#232323;--testo-2:#3F4A44;--sfondo:#EFEFEF;--bordo:#C9CCCA;--errore:#B3261E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:var(--testo);background:var(--sfondo);-webkit-font-smoothing:antialiased}
+a{color:var(--verde)}a:hover{color:var(--magenta)}
+:focus-visible{outline:3px solid var(--testo);outline-offset:3px}
+.header{border-bottom:1px solid var(--bordo);background:var(--sfondo)}
+.header-inner{max-width:1168px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:20px;color:var(--verde);text-decoration:none}
+.torna{font-size:16px;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.banda{background:var(--verde);color:#fff;padding:12px 24px;text-align:center;font-size:15px;line-height:1.4}
+.layout{max-width:1168px;margin:0 auto;padding:40px 24px 88px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.colonna-form{flex:999 1 560px;min-width:0}
+.colonna-info{flex:1 1 300px;min-width:0;position:sticky;top:24px}
+.occhiello{margin:0;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verde)}
+h1{margin:8px 0 12px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,6vw,60px);line-height:1;letter-spacing:-.03em;color:var(--verde)}
+.intro{margin:0 0 14px;font-size:18px;line-height:1.55;color:var(--testo-2);max-width:620px}
+.vantaggi{margin:0 0 28px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;font-weight:600}
+.vantaggi li{display:flex;align-items:center;gap:6px}
+.card{background:#fff;border-radius:24px;padding:32px}
+.fasi{display:flex;gap:6px;margin-bottom:8px}
+.fasi span{flex:1;height:6px;border-radius:999px;background:var(--verde-chiaro);transition:background .3s}
+.fasi span.fatto{background:var(--verde)}
+.fase-testo{margin:0 0 24px;font-size:14px;font-weight:600;color:var(--testo-2)}
+.schermata{display:none}
+.schermata.attiva{display:block;animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.schermata.attiva{animation:none}html{scroll-behavior:auto}}
+.schermata h2{margin:0 0 6px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28px;letter-spacing:-.015em;color:var(--verde);line-height:1.15}
+.sottotitolo{margin:0 0 24px;font-size:16px;line-height:1.5;color:var(--testo-2)}
+.griglia{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.griglia .intera{grid-column:1/-1}
+@media (max-width:620px){.griglia{grid-template-columns:1fr}.card{padding:24px 18px;border-radius:20px}.layout{padding:24px 16px 88px}.colonna-info{position:static}}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo>label{font-size:16px;font-weight:700}
+.facoltativo{font-weight:500;color:var(--testo-2);font-size:14px}
+.aiuto{font-size:14px;line-height:1.45;color:var(--testo-2);margin:0}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;color:var(--testo);background:#fff;border:2px solid var(--bordo);border-radius:14px;padding:13px 14px;min-height:52px;transition:border-color .15s}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--verde)}
+.campo.errore input{border-color:var(--errore)}
+.msg-errore{display:none;font-size:14px;font-weight:600;color:var(--errore)}
+.campo.errore .msg-errore,.gruppo.errore>.msg-errore,.consenso-box.errore+.msg-errore{display:block}
+.suggerimento{font-size:14px;color:var(--testo-2)}
+.suggerimento button{font:inherit;font-weight:700;color:var(--verde);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.gruppo{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gruppo legend{padding:0;margin-bottom:10px;font-size:16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input,.metodo input{position:absolute;opacity:0;width:1px;height:1px}
+.chip label{display:flex;align-items:center;min-height:46px;padding:10px 16px;border:2px solid var(--bordo);border-radius:999px;font-size:16px;font-weight:600;background:#fff;cursor:pointer;transition:all .15s;user-select:none}
+.chip label:hover{border-color:var(--verde-medio)}
+.chip input:checked+label{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip input:focus-visible+label,.metodo input:focus-visible+label{outline:3px solid var(--testo);outline-offset:2px}
+.gruppo.errore .chip label,.gruppo.errore .metodo label{border-color:var(--errore)}
+.consenso-box{display:flex;gap:12px;align-items:flex-start;padding:16px;border:2px solid var(--bordo);border-radius:16px;background:#FAFAFA}
+.consenso-box input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--verde);flex:none}
+.consenso-box label{font-size:15px;line-height:1.5}
+.consenso-box.errore{border-color:var(--errore)}
+details.informativa{font-size:14px;line-height:1.55;color:var(--testo-2);margin-top:10px}
+details.informativa summary{cursor:pointer;font-weight:700;color:var(--verde);min-height:32px;display:flex;align-items:center}
+.metodi{display:flex;flex-direction:column;gap:12px}
+.metodo{position:relative}
+.metodo label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:18px 20px;border:2px solid var(--bordo);border-radius:18px;background:#fff;cursor:pointer;transition:all .15s}
+.metodo label:hover{border-color:var(--verde-medio)}
+.metodo .nome{font-size:17px;font-weight:700}
+.metodo .nota{grid-column:1;font-size:14px;color:var(--testo-2)}
+.metodo .prezzo{grid-row:1/span 2;grid-column:2;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--verde)}
+.metodo .badge{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--magenta);color:#fff;font-size:12px;font-weight:700;vertical-align:2px}
+.metodo input:checked+label{border-color:var(--verde);background:var(--verde-tenue);box-shadow:inset 0 0 0 1px var(--verde)}
+.istruzioni{margin-top:18px;padding:20px;border-radius:18px;background:var(--verde-tenue);border:1px solid var(--verde-chiaro);font-size:15px;line-height:1.55}
+.istruzioni h3{margin:0 0 10px;font-size:17px;color:var(--verde)}
+.istruzioni dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.istruzioni dt{font-weight:700}
+.istruzioni dd{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;word-break:break-word}
+.copia{font:inherit;font-size:13px;font-weight:700;color:var(--verde);background:#fff;border:1px solid var(--verde);border-radius:999px;padding:4px 12px;min-height:32px;cursor:pointer}
+.copia.ok{background:var(--verde);color:#fff}
+.ricevuta{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.ricevuta h3{margin:0;font-size:17px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:24px;border:2px dashed var(--verde-medio);border-radius:18px;background:#FAFCFB;cursor:pointer;min-height:120px;transition:all .15s}
+.drop:hover,.drop.sopra{background:var(--verde-tenue);border-color:var(--verde)}
+.drop strong{color:var(--verde);font-size:16px}
+.drop span{font-size:14px;color:var(--testo-2)}
+.file-scelto{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:14px;background:var(--verde-tenue);font-size:15px;font-weight:600}
+.file-scelto button{font:inherit;font-size:14px;color:var(--errore);background:none;border:0;cursor:pointer;text-decoration:underline}
+.oppure{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:2px solid var(--bordo);border-radius:16px;cursor:pointer;font-size:15px;line-height:1.45}
+.oppure input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--verde);flex:none}
+.oppure:has(input:checked){border-color:var(--verde);background:var(--verde-tenue)}
+.azioni{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid #E4E4E4}
+.btn{font:inherit;font-size:18px;font-weight:700;border-radius:999px;min-height:56px;padding:0 28px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;border:2px solid transparent;text-decoration:none;text-align:center}
+.btn-primario{background:var(--magenta);color:#fff;margin-left:auto}
+.btn-primario:hover{background:#B8064F;color:#fff}
+.btn-primario[disabled]{opacity:.6;cursor:progress}
+.btn-secondario{background:transparent;color:var(--verde);border-color:var(--verde)}
+.btn-secondario:hover{color:var(--verde);background:var(--verde-tenue)}
+.rassicura{margin:14px 0 0;font-size:14px;color:var(--testo-2)}
+.avviso{margin-bottom:20px;padding:14px 16px;border-radius:14px;font-size:15px;line-height:1.5}
+.avviso.info{background:var(--verde-tenue);color:var(--verde)}
+.avviso.errore{background:#FCEEEE;color:var(--errore)}
+.avviso button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer}
+.esito{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--verde-tenue);margin-bottom:28px}
+.esito .icona{width:44px;height:44px;border-radius:999px;background:var(--verde);display:flex;align-items:center;justify-content:center;flex:none}
+.esito p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--testo-2)}
+.esito strong{font-size:17px;color:var(--verde)}
+.link-personale{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-radius:14px;background:#FAFAFA;border:1px solid var(--bordo);font-size:14px;word-break:break-all}
+.passi-dopo{margin:0 0 20px;padding-left:22px;font-size:16px;line-height:1.7}
+.bottoni{display:flex;flex-wrap:wrap;gap:12px}
+.riepilogo-box{background:var(--verde);color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.riepilogo-box h2{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:22px}
+.riepilogo-box dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.riepilogo-box dt{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-chiaro)}
+.riepilogo-box dd{margin:2px 0 0;font-size:17px;line-height:1.4;font-weight:500}
+.countdown{font-weight:700;font-size:15px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
+.riepilogo-box a{color:#fff}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.caricamento{padding:40px 0;text-align:center;color:var(--testo-2)}
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:640px;margin:0 auto;background:#fff;border:2px solid var(--verde);border-radius:20px;padding:20px;box-shadow:0 12px 40px rgba(35,35,35,.2)}
+.cookie p{margin:0 0 14px;font-size:15px;line-height:1.5;padding-right:36px}
+.cookie .scelte{display:flex;gap:10px}
+.cookie button{font:inherit;font-weight:700;min-height:48px;border-radius:999px;cursor:pointer}
+.cookie .scelte button{flex:1;border:2px solid var(--verde);background:var(--verde);color:#fff}
+.cookie .chiudi{position:absolute;top:8px;right:8px;width:44px;border:0;background:none;font-size:24px;color:var(--testo-2)}
+</style>
+</head>
+<body data-radice="../">
+
+<div class="banda" data-solo="iscrizioni" hidden>Posti limitati · <strong data-countdown>Iscrizioni entro mercoledì 28 ottobre 2026</strong></div>
+
+<header class="header">
+<div class="header-inner">
+<a class="brand" href="../">Abitare la parola</a>
+<a class="torna" href="../" data-posizione="form_header">← Torna al sito</a>
+</div>
+</header>
+
+<main class="layout">
+<div class="colonna-form">
+<p class="occhiello" data-solo="interesse">Il prossimo appuntamento</p>
+<p class="occhiello" data-solo="iscrizioni" hidden>Corso di formazione · 7–8 novembre 2026 · Palermo</p>
+<h1 id="titolo-pagina">Sii tra i primi a saperlo</h1>
+<p class="intro" id="intro-pagina">Stiamo preparando il prossimo incontro di Abitare la parola. Lascia i contatti: ti scriviamo appena apriamo le iscrizioni.</p>
+<div id="vantaggi">
+<ul class="vantaggi" data-solo="interesse">
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>30 secondi</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nessun pagamento</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Nessun impegno</li>
+</ul>
+<ul class="vantaggi" data-solo="iscrizioni" hidden>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pagabile con Carta del Docente</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Attestato di formazione</li>
+<li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Pranzo, workshop e visita inclusi</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="avviso errore" id="avviso-errore" role="alert" hidden></div>
+<div class="avviso info" id="avviso-ripresa" role="status" hidden>Abbiamo ripreso i dati che avevi già inserito. <button type="button" id="ricomincia">Non sei tu? Ricomincia</button></div>
+
+<div class="fasi" aria-hidden="true"><span></span><span></span><span></span></div>
+<p class="fase-testo" id="fase-testo"></p>
+
+<!-- Campo trappola per i bot: le persone non lo vedono -->
+<div class="hp" aria-hidden="true"><label for="sito_web">Lascia vuoto</label><input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off"></div>
+
+<div class="caricamento schermata" id="s-caricamento">Caricamento della tua iscrizione…</div>
+
+<div class="schermata" id="s-chiuso">
+<h2>Le iscrizioni sono chiuse</h2>
+<p class="sottotitolo">Il termine era mercoledì 28 ottobre 2026. Per sapere se ci sono ancora posti disponibili scrivi a <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a>.</p>
+</div>
+
+<!-- FASE 1: contatti -->
+<form class="schermata" id="s-contatti" novalidate data-fase="1" data-nome="Prenota il posto">
+<h2 data-solo="interesse">Avvisami</h2>
+<h2 data-solo="iscrizioni" hidden>Prenota il posto</h2>
+<p class="sottotitolo" data-solo="iscrizioni" hidden>Nessun pagamento in questo passaggio.</p>
+<p class="sottotitolo" data-solo="interesse">Non è un’iscrizione: ci serve solo per contattarti.</p>
+<div class="griglia">
+<div class="campo">
+<label for="nome">Nome</label>
+<input type="text" id="nome" name="nome" autocomplete="given-name" autocapitalize="words" required>
+<span class="msg-errore">Scrivi il tuo nome</span>
+</div>
+<div class="campo">
+<label for="cognome">Cognome</label>
+<input type="text" id="cognome" name="cognome" autocomplete="family-name" autocapitalize="words" required>
+<span class="msg-errore">Scrivi il tuo cognome</span>
+</div>
+<div class="campo intera">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required>
+<span class="suggerimento" id="suggerimento-email" hidden>Forse intendevi <button type="button"></button>?</span>
+<span class="msg-errore">Controlla l’indirizzo email</span>
+</div>
+<div class="campo intera">
+<label for="telefono">Cellulare <span class="facoltativo" data-solo="interesse">(facoltativo)</span></label>
+<input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" placeholder="es. 333 123 4567">
+<span class="msg-errore">Inserisci un numero di cellulare valido</span>
+</div>
+<div class="intera">
+<div class="consenso-box" id="box-consenso">
+<input type="checkbox" id="consenso" name="consenso" value="si" required>
+<label for="consenso"><span data-solo="interesse">Ho letto l’informativa e acconsento a essere contattato sul prossimo appuntamento di Abitare la parola.</span><span data-solo="iscrizioni" hidden>Ho letto l’informativa e acconsento al trattamento dei miei dati personali per le finalità indicate.</span></label>
+</div>
+<span class="msg-errore" style="margin-top:6px">Per continuare serve il consenso</span>
+<details class="informativa">
+<summary>Come usiamo i tuoi dati</summary>
+<p>Titolare: Centro di Poesia Contemporanea Catania. Usiamo i dati solo per quanto indicato qui sopra, con il tuo consenso; li ricevono i fornitori tecnici del sito (Tophost, Google). Puoi revocare il consenso o chiedere la cancellazione scrivendo a <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a>. <a href="../privacy/" target="_blank">Informativa completa</a>.</p>
+</details>
+</div>
+</div>
+<div class="azioni">
+<button type="submit" class="btn btn-primario"><span data-solo="interesse">Avvisami quando si apre →</span><span data-solo="iscrizioni" hidden>Prenota e scegli come pagare →</span></button>
+</div>
+<p class="rassicura" data-solo="interesse">Ti scriveremo solo per il prossimo appuntamento.</p>
+<p class="rassicura" data-solo="iscrizioni" hidden>Ti scriveremo solo per l’iscrizione e l’organizzazione del corso.</p>
+</form>
+
+<!-- Lista d’interesse: conferma -->
+<div class="schermata" id="s-grazie">
+<div class="esito">
+<div class="icona"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><strong>Fatto, grazie!</strong><p>Ti scriveremo appena apriamo le iscrizioni.</p></div>
+</div>
+<h2>Intanto</h2>
+<p class="sottotitolo">Conosci qualcuno a cui interesserebbe? Passa la voce.</p>
+<div class="bottoni">
+<a class="btn btn-primario" style="margin-left:0" id="invita-interesse" href="#" target="_blank" rel="noopener">Invia su WhatsApp</a>
+<a class="btn btn-secondario" href="../edizione-2026/">Rivivi la prima edizione</a>
+</div>
+</div>
+
+<!-- FASE 2: pagamento -->
+<form class="schermata" id="s-pagamento" novalidate data-fase="2" data-nome="Pagamento">
+<h2 id="titolo-pagamento">Come preferisci pagare?</h2>
+<p class="sottotitolo">La quota comprende giornata di studi, pranzo, workshop, visita guidata a Palazzo Butera e attestato.</p>
+<fieldset class="gruppo" id="gruppo-pagamento">
+<legend class="hp">Modalità di pagamento</legend>
+<div class="metodi">
+<div class="metodo"><input type="radio" id="m-docente" name="pagamento" value="Carta del docente"><label for="m-docente"><span class="nome">Carta del Docente<span class="badge">Per i docenti</span></span><span class="nota">Usi il bonus formazione: nessuna spesa di tasca tua</span><span class="prezzo">122 €</span></label></div>
+<div class="metodo"><input type="radio" id="m-bonifico" name="pagamento" value="Bonifico"><label for="m-bonifico"><span class="nome">Bonifico bancario</span><span class="nota">Quota di iscrizione</span><span class="prezzo">100 €</span></label></div>
+<div class="metodo"><input type="radio" id="m-cultura" name="pagamento" value="Carta cultura"><label for="m-cultura"><span class="nome">Carta Cultura</span><span class="nota">100 € + IVA 22%</span><span class="prezzo">122 €</span></label></div>
+</div>
+<span class="msg-errore">Scegli come pagare</span>
+</fieldset>
+
+<div class="istruzioni" data-per="Bonifico" hidden>
+<h3>Dati per il bonifico</h3>
+<dl>
+<dt>Intestatario</dt><dd>Centro di Poesia Contemporanea di Catania</dd>
+<dt>IBAN</dt><dd><span id="iban">IT94E0306967684510718988465</span><button type="button" class="copia" data-copia="iban">Copia</button></dd>
+<dt>Importo</dt><dd>100 €</dd>
+<dt>Causale</dt><dd><span id="causale">Iscrizione corso di formazione Abitare la parola</span><button type="button" class="copia" data-copia="causale">Copia</button></dd>
+</dl>
+</div>
+<div class="istruzioni" data-per="Carta del docente" hidden>
+<h3>Come generare il buono</h3>
+<p style="margin:0 0 8px">Su <a href="https://cartadeldocente.istruzione.it" target="_blank" rel="noopener">cartadeldocente.istruzione.it</a> crea un buono da <strong>122 €</strong>:</p>
+<dl>
+<dt>Ambito</dt><dd>Formazione e aggiornamento</dd>
+<dt>Bene</dt><dd>Corsi aggiornamento enti accreditati/qualificati ai sensi della direttiva 170/2016</dd>
+</dl>
+</div>
+<div class="istruzioni" data-per="Carta cultura" hidden>
+<h3>Come generare il buono</h3>
+<p style="margin:0 0 8px">Sulla piattaforma della Carta Cultura crea un buono da <strong>122 €</strong>:</p>
+<dl>
+<dt>Ambito</dt><dd>Formazione e aggiornamento</dd>
+<dt>Bene</dt><dd>Corsi aggiornamento enti accreditati/qualificati ai sensi della direttiva 170/2016</dd>
+</dl>
+</div>
+
+<div class="ricevuta" id="blocco-ricevuta" hidden>
+<h3 id="titolo-ricevuta">Carica la ricevuta</h3>
+<label class="drop" id="drop" for="ricevuta">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#126644" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path><path d="M5 20h14"></path></svg>
+<strong>Scegli il file o trascinalo qui</strong>
+<span>PDF o foto JPG, massimo 10 MB</span>
+</label>
+<input type="file" id="ricevuta" name="ricevuta" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg" class="hp">
+<div class="file-scelto" id="file-scelto" hidden><span id="nome-file"></span><button type="button" id="togli-file">Rimuovi</button></div>
+<span class="msg-errore" id="errore-file"></span>
+<label class="oppure" id="box-dopo"><input type="checkbox" id="pago-dopo" name="pago_dopo" value="si"><span><strong>Non ho ancora pagato.</strong> Prenoto il posto e carico la ricevuta entro mercoledì 28 ottobre: mi mandate il link per farlo.</span></label>
+</div>
+
+<div class="azioni">
+<button type="button" class="btn btn-secondario" id="indietro-pagamento">← Indietro</button>
+<button type="submit" class="btn btn-primario" id="invia-pagamento">Conferma l’iscrizione →</button>
+</div>
+<p class="rassicura" id="rassicura-pagamento">Il posto è confermato quando verifichiamo il pagamento: ti scriviamo noi.</p>
+</form>
+
+<!-- FASE 3: domande integrative, dopo la ricevuta -->
+<form class="schermata" id="s-questionario" novalidate data-fase="3" data-nome="Ultime domande">
+<div class="esito">
+<div class="icona"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><strong id="esito-titolo">Ricevuta inviata, grazie!</strong><p>Verifichiamo il pagamento e ti confermiamo il posto via email.</p></div>
+</div>
+<h2>Ultimo passo: aiutaci a preparare il corso</h2>
+<p class="sottotitolo">Sei domande, un minuto. Servono per organizzare laboratori, pranzo e turni a Palazzo Butera.</p>
+<div style="display:flex;flex-direction:column;gap:26px">
+<fieldset class="gruppo" id="gruppo-fascia">
+<legend>Domenica 8 novembre a Palazzo Butera preferisci…</legend>
+<div class="chips">
+<div class="chip"><input type="radio" id="f1" name="fascia" value="Fascia mattutina"><label for="f1">Mattina · 10:00–13:00</label></div>
+<div class="chip"><input type="radio" id="f2" name="fascia" value="Fascia pomeridiana"><label for="f2">Pomeriggio · 15:00–18:00</label></div>
+</div>
+<p class="aiuto">È una preferenza: il turno definitivo ti verrà comunicato.</p>
+<span class="msg-errore">Scegli una fascia</span>
+</fieldset>
+<fieldset class="gruppo" id="gruppo-professione">
+<legend>Professione <span class="facoltativo">(anche più di una)</span></legend>
+<div class="chips">
+<div class="chip"><input type="checkbox" id="p1" name="professione" value="Docente di scuola infanzia"><label for="p1">Docente scuola dell’infanzia</label></div>
+<div class="chip"><input type="checkbox" id="p2" name="professione" value="Docente di scuola primaria"><label for="p2">Docente scuola primaria</label></div>
+<div class="chip"><input type="checkbox" id="p3" name="professione" value="Docente di scuola secondaria di primo grado"><label for="p3">Docente secondaria di I grado</label></div>
+<div class="chip"><input type="checkbox" id="p4" name="professione" value="Docente di scuola secondaria di secondo grado"><label for="p4">Docente secondaria di II grado</label></div>
+<div class="chip"><input type="checkbox" id="p5" name="professione" value="Docente istruzione superiore"><label for="p5">Docente istruzione superiore</label></div>
+<div class="chip"><input type="checkbox" id="p6" name="professione" value="Educatore"><label for="p6">Educatore/educatrice</label></div>
+<div class="chip"><input type="checkbox" id="p7" name="professione" value="Formatore"><label for="p7">Formatore/formatrice</label></div>
+<div class="chip"><input type="checkbox" id="p8" name="professione" value="Studente"><label for="p8">Studente/studentessa</label></div>
+<div class="chip"><input type="checkbox" id="p9" name="professione" value="Genitore"><label for="p9">Genitore</label></div>
+<div class="chip"><input type="checkbox" id="p10" name="professione" value="Altro"><label for="p10">Altro</label></div>
+</div>
+<div class="campo" id="altro-professione" hidden><label for="professione_altro">Quale? <span class="facoltativo">(facoltativo)</span></label><input type="text" id="professione_altro" name="professione_altro"></div>
+<span class="msg-errore">Scegli almeno una voce</span>
+</fieldset>
+<fieldset class="gruppo" id="gruppo-anni">
+<legend>Da quanti anni svolgi la tua professione?</legend>
+<div class="chips">
+<div class="chip"><input type="radio" id="a1" name="anni" value="0-9"><label for="a1">0–9</label></div>
+<div class="chip"><input type="radio" id="a2" name="anni" value="10-19"><label for="a2">10–19</label></div>
+<div class="chip"><input type="radio" id="a3" name="anni" value="20-29"><label for="a3">20–29</label></div>
+<div class="chip"><input type="radio" id="a4" name="anni" value="30+"><label for="a4">30 o più</label></div>
+</div>
+<p class="aiuto" id="anni-facoltativo" hidden>Per studenti e genitori questa domanda è facoltativa.</p>
+<span class="msg-errore">Scegli una fascia</span>
+</fieldset>
+<fieldset class="gruppo" id="gruppo-ambito">
+<legend>Ambito di studi <span class="facoltativo">(anche più di uno)</span></legend>
+<div class="chips">
+<div class="chip"><input type="checkbox" id="s1" name="ambito" value="Umanistico"><label for="s1">Umanistico</label></div>
+<div class="chip"><input type="checkbox" id="s2" name="ambito" value="Scientifico"><label for="s2">Scientifico</label></div>
+<div class="chip"><input type="checkbox" id="s3" name="ambito" value="Lingue straniere"><label for="s3">Lingue straniere</label></div>
+<div class="chip"><input type="checkbox" id="s4" name="ambito" value="Pedagogico-psicologico"><label for="s4">Pedagogico-psicologico</label></div>
+<div class="chip"><input type="checkbox" id="s5" name="ambito" value="Artistico"><label for="s5">Artistico</label></div>
+<div class="chip"><input type="checkbox" id="s6" name="ambito" value="Altro"><label for="s6">Altro</label></div>
+</div>
+<div class="campo" id="altro-ambito" hidden><label for="ambito_altro">Quale? <span class="facoltativo">(facoltativo)</span></label><input type="text" id="ambito_altro" name="ambito_altro"></div>
+<span class="msg-errore">Scegli almeno una voce</span>
+</fieldset>
+<div class="campo">
+<label for="istituto">Istituto o ente in cui lavori <span class="facoltativo">(facoltativo)</span></label>
+<input type="text" id="istituto" name="istituto" placeholder="Nome dell’istituto e comune" autocomplete="organization">
+</div>
+<div class="campo">
+<label for="intolleranze">Intolleranze o allergie alimentari <span class="facoltativo">(facoltativo, per il pranzo di sabato)</span></label>
+<input type="text" id="intolleranze" name="intolleranze" placeholder="es. celiachia, vegetariano, nessuna">
+</div>
+<div class="campo">
+<label for="accompagnatore">Ti iscrivi insieme a qualcuno? <span class="facoltativo">(facoltativo)</span></label>
+<input type="text" id="accompagnatore" name="accompagnatore" placeholder="Nome e cognome della persona">
+</div>
+<div class="campo">
+<label for="note">Note o esigenze particolari <span class="facoltativo">(facoltativo)</span></label>
+<textarea id="note" name="note" placeholder="es. accessibilità, orari, domande per gli organizzatori"></textarea>
+</div>
+</div>
+<div class="azioni">
+<button type="submit" class="btn btn-primario">Invia le risposte →</button>
+</div>
+</form>
+
+<!-- In attesa del pagamento -->
+<div class="schermata" id="s-attesa" data-fase="2" data-nome="Posto prenotato">
+<div class="esito">
+<div class="icona"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><strong id="attesa-titolo">Posto prenotato!</strong><p id="attesa-testo">Completa il pagamento entro mercoledì 28 ottobre per confermarlo.</p></div>
+</div>
+<h2>Quando hai pagato, carica la ricevuta da qui</h2>
+<p class="sottotitolo">Ti abbiamo inviato questo link anche per email. Puoi usarlo da qualsiasi dispositivo.</p>
+<div class="link-personale"><span id="link-personale"></span><button type="button" class="copia" data-copia="link-personale">Copia</button></div>
+<div class="bottoni" style="margin-top:20px">
+<button type="button" class="btn btn-primario" style="margin-left:0" id="carica-ora">Ho pagato: carico la ricevuta</button>
+<a class="btn btn-secondario" id="rivedi-istruzioni" href="#">Rivedi come pagare</a>
+</div>
+</div>
+
+<!-- Fine -->
+<div class="schermata" id="s-fine" data-fase="3" data-nome="Tutto pronto">
+<div class="esito">
+<div class="icona"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div>
+<div><strong id="fine-titolo">Grazie, è tutto!</strong><p id="fine-codice"></p></div>
+</div>
+<h2>Cosa succede adesso</h2>
+<ol class="passi-dopo">
+<li>Verifichiamo il pagamento e ti confermiamo il posto via email.</li>
+<li>Prima del corso ricevi il turno per la visita a Palazzo Butera di domenica 8 novembre.</li>
+<li>Sabato 7 novembre ti aspettiamo alle 10:00 al Camplus Normanni, via dei Benedettini 5, Palermo.</li>
+</ol>
+<div class="bottoni">
+<a class="btn btn-primario" style="margin-left:0" id="invita" href="#" target="_blank" rel="noopener">Invita un collega su WhatsApp</a>
+<a class="btn btn-secondario" id="calendario" href="#" target="_blank" rel="noopener">Aggiungi al calendario</a>
+</div>
+</div>
+
+<p class="rassicura" style="margin-top:20px">Domande? <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a></p>
+<p class="rassicura" id="nota-recaptcha" style="font-size:13px">Il modulo è protetto da reCAPTCHA: si applicano le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener">Norme sulla privacy</a> e i <a href="https://policies.google.com/terms?hl=it" target="_blank" rel="noopener">Termini di servizio</a> di Google.</p>
+</div>
+</div>
+
+<aside class="colonna-info" aria-label="In breve">
+<div class="riepilogo-box" data-solo="interesse">
+<h2>La prima edizione</h2>
+<picture><img src="../assets/foto/cortile-s.webp" width="720" height="480" alt="Un gruppo di partecipanti nel cortile di Palazzo Butera" style="width:100%;height:auto;border-radius:14px"></picture>
+<dl>
+<div><dt>Quando</dt><dd>7 e 8 novembre 2026, Palermo</dd></div>
+<div><dt>Con</dt><dd>Giuseppe Città, Giovanni Salonia, Davide Rondoni</dd></div>
+<div><dt>Come è andata</dt><dd>83% al questionario: soddisfazione alta o molto alta</dd></div>
+</dl>
+<a href="../edizione-2026/" data-posizione="form_info" style="font-weight:600">Racconto e foto</a>
+</div>
+<div class="riepilogo-box" data-solo="iscrizioni" hidden>
+<h2>Il corso in breve</h2>
+<dl>
+<div><dt>Quando</dt><dd>Sabato 7 e domenica 8 novembre 2026</dd></div>
+<div><dt>Dove</dt><dd>Palermo · Camplus Normanni e Palazzo Butera</dd></div>
+<div><dt>Relatori</dt><dd>Giuseppe Città, Giovanni Salonia, Davide Rondoni</dd></div>
+<div><dt>Quota</dt><dd>100 € con bonifico<br>122 € con Carta del Docente o Carta Cultura</dd></div>
+<div><dt>Include</dt><dd>Pranzo, workshop, visita guidata e attestato</dd></div>
+</dl>
+<div class="countdown" data-countdown>Iscrizioni entro il 28 ottobre</div>
+<a href="../assets/abitare-la-parola-2026-brochure.pdf" target="_blank" rel="noopener" data-posizione="form_info" style="font-weight:600">Scarica la brochure (PDF)</a>
+</div>
+</aside>
+</main>
+
+<footer style="border-top:1px solid var(--bordo);padding:32px 24px">
+<div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;font-size:15px;line-height:1.5;color:var(--testo-2)">
+<span>Abitare la parola: il linguaggio come forma dell’umano</span>
+<span>A cura del Centro di Poesia Contemporanea Catania · <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a> · <a href="../privacy/">Privacy e cookie</a> · <button type="button" data-cookie style="font:inherit;background:none;border:0;padding:0;color:#126644;text-decoration:underline;cursor:pointer">Preferenze cookie</button></span>
+</div>
+</footer>
+
+<script src="../assets/js/sito.js"></script>
+<script>
+(function () {
+  // Configurazione
+  // Interruttore del funnel. false = lista d'interesse (solo i contatti); true = prenotazione, pagamento e domande.
+  // Va cambiato insieme a ISCRIZIONI_APERTE in api/iscrizione.php, aggiornando date, quote, IBAN ed email (README).
+  var APERTE = false;
+  var ENDPOINT = '../api/iscrizione.php';
+  var CHIUSURA = new Date('2026-10-28T23:59:59+01:00'); // chiude le nuove prenotazioni; il link personale resta valido
+  var CHIAVE_LOCALE = 'abitarelaparola-iscrizione-v3';
+  var MAX_FILE = 10 * 1024 * 1024;
+  var SITO = '__SITE_URL__';
+  var RECAPTCHA = '__RECAPTCHA_SITE_KEY__'; // chiave pubblica reCAPTCHA v3, inserita durante la pubblicazione
+
+  var $ = function (id) { return document.getElementById(id); };
+  var schermate = ['s-caricamento', 's-chiuso', 's-grazie', 's-contatti', 's-pagamento', 's-questionario', 's-attesa', 's-fine'];
+  var stato = { id: null, chiave: null, nome: '', email: '', pagamento: '', ricevuta: false, questionario: false };
+  var fileRicevuta = null;
+  var inizio = Date.now();
+  var iniziato = false;
+  var params = new URLSearchParams(location.search);
+  var provenienza = {
+    utm_source: params.get('utm_source') || '',
+    utm_medium: params.get('utm_medium') || '',
+    utm_campaign: params.get('utm_campaign') || '',
+    referrer: document.referrer || ''
+  };
+
+  var evento = window.evento || function () {};
+  function chiusa() { return APERTE && Date.now() > CHIUSURA.getTime() && !params.has('anteprima'); }
+  [].forEach.call(document.querySelectorAll('[data-solo]'), function (el) { el.hidden = (el.getAttribute('data-solo') === 'iscrizioni') !== APERTE; });
+
+  // Conto alla rovescia
+  (function () {
+    var left = CHIUSURA.getTime() - Date.now();
+    var giorni = Math.floor(left / 86400000);
+    var t = left < 0 ? 'Iscrizioni chiuse il 28 ottobre'
+      : giorni === 0 ? 'Ultimo giorno per iscriversi'
+      : giorni === 1 ? 'Manca 1 giorno alla chiusura delle iscrizioni'
+      : 'Mancano ' + giorni + ' giorni alla chiusura delle iscrizioni';
+    [].forEach.call(document.querySelectorAll('[data-countdown]'), function (n) { n.textContent = t; });
+  })();
+
+  // --- Stato locale (bozza e iscrizione in corso) --------------------------
+  function salvaLocale() {
+    try {
+      var bozza = {};
+      ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) { bozza[k] = $(k).value.trim(); });
+      bozza.consenso = $('consenso').checked;
+      localStorage.setItem(CHIAVE_LOCALE, JSON.stringify({ stato: stato, bozza: bozza }));
+    } catch (e) {}
+  }
+  function leggiLocale() {
+    try { return JSON.parse(localStorage.getItem(CHIAVE_LOCALE) || 'null'); } catch (e) { return null; }
+  }
+  $('ricomincia').addEventListener('click', function () {
+    try { localStorage.removeItem(CHIAVE_LOCALE); } catch (e) {}
+    location.href = location.pathname;
+  });
+
+  function linkPersonale() {
+    return location.origin + location.pathname + '?c=' + encodeURIComponent(stato.id) + '&k=' + encodeURIComponent(stato.chiave);
+  }
+
+  // --- Navigazione -----------------------------------------------------------
+  function mostra(id, silenzioso) {
+    schermate.forEach(function (s) { $(s).classList.toggle('attiva', s === id); });
+    var el = $(id);
+    var fase = APERTE ? +(el.getAttribute('data-fase') || 0) : 0;
+    [].forEach.call(document.querySelectorAll('.fasi span'), function (b, i) { b.classList.toggle('fatto', i < fase); });
+    document.querySelector('.fasi').hidden = !fase;
+    $('fase-testo').textContent = fase ? 'Passo ' + fase + ' di 3 · ' + el.getAttribute('data-nome') : '';
+    var dopoContatti = id !== 's-contatti' && id !== 's-caricamento' && id !== 's-chiuso';
+    if (id === 's-grazie') {
+      $('titolo-pagina').textContent = 'Ci sentiamo presto' + (stato.nome ? ', ' + stato.nome : '') + '!';
+      $('intro-pagina').textContent = 'I tuoi contatti sono nel nostro elenco per il prossimo appuntamento.';
+    }
+    $('vantaggi').hidden = dopoContatti;
+    if (APERTE && stato.nome && dopoContatti) {
+      $('titolo-pagina').textContent = id === 's-fine' ? 'Ci vediamo a Palermo, ' + stato.nome + '!' : 'Ciao ' + stato.nome + ',';
+      $('intro-pagina').textContent = id === 's-pagamento' ? 'il tuo posto è prenotato. Ora scegli come pagare la quota.'
+        : id === 's-questionario' ? 'grazie per esserti iscritta/o.'
+        : id === 's-attesa' ? 'il tuo posto è prenotato fino a mercoledì 28 ottobre.'
+        : 'la tua iscrizione è completa.';
+    }
+    if (!silenzioso) document.querySelector('.card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // --- reCAPTCHA v3 (invisibile) ---------------------------------------------
+  var recaptchaAttivo = /^[A-Za-z0-9_-]{30,60}$/.test(RECAPTCHA);
+  var recaptchaCaricato = false;
+  function caricaRecaptcha() {
+    if (!recaptchaAttivo || recaptchaCaricato) return;
+    recaptchaCaricato = true;
+    var sc = document.createElement('script');
+    sc.src = 'https://www.google.com/recaptcha/api.js?render=' + RECAPTCHA;
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+  if (!recaptchaAttivo) $('nota-recaptcha').hidden = true;
+  document.querySelector('.card').addEventListener('focusin', caricaRecaptcha);
+  function tokenRecaptcha(azione) {
+    if (!recaptchaAttivo) return Promise.resolve('');
+    return new Promise(function (ok) {
+      var attesa = setTimeout(function () { ok(''); }, 8000);
+      var prova = function () {
+        if (!window.grecaptcha || !grecaptcha.execute) return setTimeout(prova, 200);
+        grecaptcha.ready(function () {
+          grecaptcha.execute(RECAPTCHA, { action: azione }).then(function (t) { clearTimeout(attesa); ok(t); }, function () { clearTimeout(attesa); ok(''); });
+        });
+      };
+      prova();
+    });
+  }
+
+  // --- Chiamate al server ----------------------------------------------------
+  function chiama(dati, file) {
+    caricaRecaptcha();
+    return tokenRecaptcha(dati.azione).then(function (token) { return invia(dati, file, token); });
+  }
+  function invia(dati, file, token) {
+    var fd = new FormData();
+    fd.append('recaptcha', token);
+    Object.keys(dati).forEach(function (k) { fd.append(k, Array.isArray(dati[k]) ? dati[k].join(', ') : dati[k]); });
+    Object.keys(provenienza).forEach(function (k) { fd.append(k, provenienza[k]); });
+    fd.append('pagina', location.href.split('?')[0]);
+    fd.append('sito_web', $('sito_web').value);
+    fd.append('tempo_compilazione', String(Math.round((Date.now() - inizio) / 1000)));
+    if (stato.id) { fd.append('id', stato.id); }
+    if (stato.chiave) { fd.append('chiave', stato.chiave); }
+    if (file) fd.append('ricevuta', file, file.name);
+    return fetch(ENDPOINT, { method: 'POST', body: fd })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, errore: 'risposta non valida (' + r.status + ')' }; }); })
+      .then(function (j) { if (!j.ok) throw new Error(j.errore || 'errore del server'); return j; });
+  }
+  function mostraErrore(err) {
+    var a = $('avviso-errore');
+    a.innerHTML = 'Non siamo riusciti a salvare (' + String(err.message).replace(/[<>&]/g, '') + '). I tuoi dati non sono persi: riprova tra poco oppure scrivi a <a href="mailto:abitarelaparola@gmail.com">abitarelaparola@gmail.com</a>.';
+    a.hidden = false;
+    a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    evento('form_invio_fallito', { motivo: String(err.message).slice(0, 90) });
+  }
+  function occupato(btn, si, testo) {
+    btn.disabled = si;
+    if (si) { btn.dataset.testo = btn.innerHTML; btn.textContent = testo || 'Invio in corso…'; }
+    else if (btn.dataset.testo) btn.innerHTML = btn.dataset.testo;
+  }
+
+  // --- Validazione -----------------------------------------------------------
+  var DOMINI = ['gmail.com', 'hotmail.it', 'hotmail.com', 'libero.it', 'yahoo.it', 'yahoo.com', 'outlook.it', 'outlook.com', 'icloud.com', 'live.it', 'virgilio.it', 'alice.it', 'tiscali.it', 'tin.it', 'fastwebnet.it', 'posta.istruzione.it', 'istruzione.it'];
+  function distanza(a, b) {
+    var m = [], i, j;
+    for (i = 0; i <= b.length; i++) m[i] = [i];
+    for (j = 0; j <= a.length; j++) m[0][j] = j;
+    for (i = 1; i <= b.length; i++) for (j = 1; j <= a.length; j++)
+      m[i][j] = b.charAt(i - 1) === a.charAt(j - 1) ? m[i - 1][j - 1] : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+    return m[b.length][a.length];
+  }
+  function suggerisciEmail() {
+    var input = $('email'), box = $('suggerimento-email');
+    var v = input.value.trim().toLowerCase(), at = v.lastIndexOf('@');
+    box.hidden = true;
+    if (at < 1) return;
+    var dominio = v.slice(at + 1);
+    if (!dominio || DOMINI.indexOf(dominio) !== -1) return;
+    var migliore = null, dmin = 3;
+    DOMINI.forEach(function (d) { var x = distanza(dominio, d); if (x < dmin) { dmin = x; migliore = d; } });
+    if (!migliore) return;
+    var proposta = v.slice(0, at + 1) + migliore, btn = box.querySelector('button');
+    btn.textContent = proposta;
+    btn.onclick = function () { input.value = proposta; box.hidden = true; valida(input); salvaLocale(); };
+    box.hidden = false;
+  }
+  var REGOLE = {
+    nome: function (v) { return v.length >= 2; },
+    cognome: function (v) { return v.length >= 2; },
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
+    telefono: function (v) { return (!APERTE && !v) || (v.replace(/\D/g, '').length >= 8 && /^[+\d\s().\/-]+$/.test(v)); }
+  };
+  function valida(input) {
+    var ok = REGOLE[input.name](input.value.trim());
+    input.closest('.campo').classList.toggle('errore', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+  function scelti(form, nome) {
+    return [].filter.call(form.querySelectorAll('[name="' + nome + '"]'), function (el) { return el.checked; }).map(function (el) { return el.value; });
+  }
+  function gruppo(id, ok) { $(id).classList.toggle('errore', !ok); return ok; }
+  function primoErrore(form) {
+    var e = form.querySelector('.errore');
+    if (!e) return;
+    e.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var f = e.querySelector('input:not([type=file])');
+    if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 300);
+  }
+  ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) {
+    var input = $(k);
+    input.addEventListener('blur', function () { if (input.value.trim()) valida(input); if (k === 'email') suggerisciEmail(); });
+    input.addEventListener('input', function () {
+      if (!iniziato) { iniziato = true; evento('form_iniziato', {}); }
+      if (input.closest('.campo').classList.contains('errore')) valida(input);
+      salvaLocale();
+    });
+  });
+  $('consenso').addEventListener('change', function () { if (this.checked) $('box-consenso').classList.remove('errore'); salvaLocale(); });
+  document.addEventListener('change', function (e) {
+    var g = e.target.closest && e.target.closest('.gruppo');
+    if (g) g.classList.remove('errore');
+  });
+
+  // --- Fase 1: contatti ------------------------------------------------------
+  $('s-contatti').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('avviso-errore').hidden = true;
+    var ok = ['nome', 'cognome', 'email', 'telefono'].map(function (k) { return valida($(k)); }).every(Boolean);
+    var consenso = $('consenso').checked;
+    $('box-consenso').classList.toggle('errore', !consenso);
+    if (!ok || !consenso) { evento('form_errore', { passo: 1 }); primoErrore(this); return; }
+    var btn = this.querySelector('[type=submit]');
+    occupato(btn, true, APERTE ? 'Prenotazione in corso…' : 'Invio in corso…');
+    var dati = { azione: 'contatto', consenso: 'si' };
+    ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) { dati[k] = $(k).value.trim(); });
+    chiama(dati).then(function (j) {
+      if (!APERTE) {
+        // Lista d'interesse: finito qui, nel browser non restano dati
+        stato.nome = dati.nome;
+        try { localStorage.removeItem(CHIAVE_LOCALE); } catch (e) {}
+        evento('generate_lead', { lead_source: 'lista_interesse' });
+        occupato(btn, false);
+        mostra('s-grazie');
+        return;
+      }
+      stato.id = j.id; stato.chiave = j.chiave; stato.nome = dati.nome; stato.email = dati.email;
+      salvaLocale();
+      evento('generate_lead', { lead_source: 'modulo_iscrizione' });
+      occupato(btn, false);
+      aggiornaCausale();
+      mostra('s-pagamento');
+      evento('begin_checkout', { currency: 'EUR', value: 100 });
+    }).catch(function (err) { occupato(btn, false); mostraErrore(err); });
+  });
+
+  // --- Fase 2: pagamento -----------------------------------------------------
+  var formPag = $('s-pagamento');
+  function aggiornaCausale() {
+    var nome = stato.nome || $('nome').value.trim();
+    var cognome = $('cognome').value.trim();
+    $('causale').textContent = 'Iscrizione corso di formazione Abitare la parola' + (nome ? ' – ' + (nome + ' ' + cognome).trim() : '');
+  }
+  function aggiornaPagamento() {
+    var metodo = scelti(formPag, 'pagamento')[0];
+    [].forEach.call(document.querySelectorAll('.istruzioni'), function (b) { b.hidden = b.getAttribute('data-per') !== metodo; });
+    $('blocco-ricevuta').hidden = !metodo;
+    $('titolo-ricevuta').textContent = metodo === 'Bonifico' ? 'Hai già fatto il bonifico? Carica la ricevuta' : 'Hai già generato il buono? Caricalo qui';
+    var dopo = $('pago-dopo').checked;
+    $('drop').hidden = dopo || !!fileRicevuta;
+    $('invia-pagamento').textContent = dopo ? 'Prenota il posto →' : fileRicevuta ? 'Invia e conferma l’iscrizione →' : 'Conferma l’iscrizione →';
+  }
+  formPag.addEventListener('change', function (e) {
+    if (e.target.name === 'pagamento') {
+      stato.pagamento = e.target.value;
+      evento('add_payment_info', { payment_type: e.target.value, currency: 'EUR', value: e.target.value === 'Bonifico' ? 100 : 122 });
+    }
+    if (e.target.id === 'pago-dopo' && e.target.checked && fileRicevuta) togliFile();
+    $('errore-file').style.display = 'none';
+    aggiornaPagamento();
+  });
+  $('indietro-pagamento').addEventListener('click', function () { mostra('s-contatti'); });
+
+  var inputFile = $('ricevuta'), drop = $('drop');
+  function erroreFile(msg) { var e = $('errore-file'); e.textContent = msg; e.style.display = msg ? 'block' : 'none'; }
+  function impostaFile(f) {
+    erroreFile('');
+    if (!f) return;
+    if (f.size > MAX_FILE) { erroreFile('Il file supera i 10 MB: prova con una foto o un PDF più leggero'); return; }
+    if (!/\.(pdf|jpe?g)$/i.test(f.name)) { erroreFile('Sono accettati solo file PDF o foto JPG'); return; }
+    // Controllo del contenuto reale (il server lo ripete): PDF inizia con %PDF, JPG con FF D8 FF
+    f.slice(0, 1024).arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf);
+      var testo = String.fromCharCode.apply(null, b);
+      var jpg = b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF;
+      var pdf = testo.indexOf('%PDF-') !== -1;
+      if (/\.pdf$/i.test(f.name) ? !pdf : !jpg) { erroreFile('Il file non è un PDF o un JPG valido'); return; }
+      accettaFile(f);
+    }, function () { accettaFile(f); });
+  }
+  function accettaFile(f) {
+    fileRicevuta = f;
+    $('pago-dopo').checked = false;
+    $('nome-file').textContent = f.name + ' · ' + (f.size < 1048576 ? Math.max(1, Math.round(f.size / 1024)) + ' KB' : (f.size / 1048576).toFixed(1).replace('.', ',') + ' MB');
+    $('file-scelto').hidden = false;
+    aggiornaPagamento();
+  }
+  function togliFile() {
+    fileRicevuta = null; inputFile.value = '';
+    $('file-scelto').hidden = true;
+    aggiornaPagamento();
+  }
+  inputFile.addEventListener('change', function () { impostaFile(inputFile.files[0]); });
+  $('togli-file').addEventListener('click', togliFile);
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('sopra'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('sopra'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer.files[0]) impostaFile(e.dataTransfer.files[0]); });
+
+  formPag.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('avviso-errore').hidden = true;
+    var metodo = scelti(formPag, 'pagamento')[0];
+    if (!gruppo('gruppo-pagamento', !!metodo)) { primoErrore(formPag); return; }
+    var dopo = $('pago-dopo').checked;
+    if (!dopo && !fileRicevuta) {
+      erroreFile('Carica la ricevuta, oppure spunta «Non ho ancora pagato» per prenotare il posto');
+      drop.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      evento('form_errore', { passo: 2 });
+      return;
+    }
+    var btn = $('invia-pagamento');
+    occupato(btn, true, fileRicevuta ? 'Caricamento della ricevuta…' : 'Prenotazione in corso…');
+    chiama({ azione: 'pagamento', pagamento: metodo, ricevuta_quando: dopo ? 'dopo' : 'ora' }, dopo ? null : fileRicevuta).then(function (j) {
+      occupato(btn, false);
+      stato.pagamento = metodo;
+      stato.ricevuta = !!j.ricevuta;
+      salvaLocale();
+      var valore = metodo === 'Bonifico' ? 100 : 122;
+      evento('iscrizione_prenotata', { metodo: metodo, ricevuta: stato.ricevuta ? 'caricata' : 'dopo', value: valore, currency: 'EUR' });
+      if (stato.ricevuta) {
+        evento('ricevuta_caricata', { metodo: metodo, value: valore, currency: 'EUR' });
+        $('esito-titolo').textContent = metodo === 'Bonifico' ? 'Ricevuta inviata, grazie!' : 'Buono inviato, grazie!';
+        mostra(stato.questionario ? 's-fine' : 's-questionario');
+        preparaFine();
+      } else {
+        mostraAttesa();
+      }
+    }).catch(function (err) { occupato(btn, false); mostraErrore(err); });
+  });
+
+  function mostraAttesa() {
+    $('link-personale').textContent = linkPersonale();
+    $('attesa-testo').textContent = (stato.pagamento === 'Bonifico' ? 'Fai il bonifico' : 'Genera il buono') + ' entro mercoledì 28 ottobre e carica la ricevuta per confermare il posto. Ti abbiamo scritto a ' + stato.email + '.';
+    mostra('s-attesa');
+  }
+  $('carica-ora').addEventListener('click', function () { $('pago-dopo').checked = false; aggiornaPagamento(); mostra('s-pagamento'); });
+  $('rivedi-istruzioni').addEventListener('click', function (e) { e.preventDefault(); $('carica-ora').click(); });
+
+  // --- Fase 3: domande integrative --------------------------------------------
+  var formQ = $('s-questionario');
+  function soloStudenteGenitore() {
+    var p = scelti(formQ, 'professione');
+    return p.length > 0 && p.every(function (v) { return v === 'Studente' || v === 'Genitore'; });
+  }
+  formQ.addEventListener('change', function () {
+    $('altro-professione').hidden = scelti(formQ, 'professione').indexOf('Altro') === -1;
+    $('altro-ambito').hidden = scelti(formQ, 'ambito').indexOf('Altro') === -1;
+    $('anni-facoltativo').hidden = !soloStudenteGenitore();
+  });
+  formQ.addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('avviso-errore').hidden = true;
+    var ok = [
+      gruppo('gruppo-fascia', scelti(formQ, 'fascia').length > 0),
+      gruppo('gruppo-professione', scelti(formQ, 'professione').length > 0),
+      gruppo('gruppo-anni', soloStudenteGenitore() || scelti(formQ, 'anni').length > 0),
+      gruppo('gruppo-ambito', scelti(formQ, 'ambito').length > 0)
+    ].every(Boolean);
+    if (!ok) { evento('form_errore', { passo: 3 }); primoErrore(formQ); return; }
+    var dati = { azione: 'questionario' };
+    ['fascia', 'professione', 'anni', 'ambito'].forEach(function (k) { dati[k] = scelti(formQ, k); });
+    ['professione_altro', 'ambito_altro', 'istituto', 'intolleranze', 'accompagnatore', 'note'].forEach(function (k) { dati[k] = $(k).value.trim(); });
+    var btn = formQ.querySelector('[type=submit]');
+    occupato(btn, true);
+    chiama(dati).then(function () {
+      occupato(btn, false);
+      stato.questionario = true;
+      salvaLocale();
+      evento('questionario_completato', {});
+      preparaFine();
+      mostra('s-fine');
+    }).catch(function (err) { occupato(btn, false); mostraErrore(err); });
+  });
+
+  // --- Fine --------------------------------------------------------------------
+  function preparaFine() {
+    $('fine-codice').textContent = 'Codice di iscrizione: ' + stato.id + '. Ti scriveremo a ' + stato.email + '.';
+    var invito = SITO + '/?utm_source=whatsapp&utm_medium=passaparola&utm_campaign=iscrizione';
+    $('invita').href = 'https://wa.me/?text=' + encodeURIComponent('Mi sono iscritta/o ad «Abitare la parola», corso di formazione a Palermo il 7–8 novembre con Città, Salonia e Rondoni. Si paga anche con la Carta del Docente: ' + invito);
+    $('calendario').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Abitare la parola – Corso di formazione') + '&dates=20261107T090000Z/20261108T170000Z&location=' + encodeURIComponent('Camplus Normanni, via dei Benedettini 5, Palermo') + '&details=' + encodeURIComponent('Sabato 7: giornata di studi al Camplus Normanni (10–18). Domenica 8: Palazzo Butera, via Butera 8 (turno comunicato dagli organizzatori). ' + SITO + '/');
+  }
+  $('invita-interesse').href = 'https://wa.me/?text=' + encodeURIComponent('Abitare la parola: stanno preparando il prossimo appuntamento. Si può chiedere di essere avvisati: ' + SITO + '/?utm_source=whatsapp&utm_medium=passaparola&utm_campaign=interesse');
+  $('invita-interesse').addEventListener('click', function () { evento('invito_collega', {}); });
+  $('invita').addEventListener('click', function () { evento('invito_collega', {}); });
+  $('calendario').addEventListener('click', function () { evento('aggiungi_calendario', {}); });
+  [].forEach.call(document.querySelectorAll('.copia'), function (btn) {
+    btn.addEventListener('click', function () {
+      var testo = $(btn.getAttribute('data-copia')).textContent;
+      var fatto = function () { btn.textContent = 'Copiato'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = 'Copia'; btn.classList.remove('ok'); }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(testo).then(fatto, function () {});
+    });
+  });
+
+  // --- Avvio: link personale, iscrizione in corso o nuova prenotazione --------
+  function riprendi(s) {
+    stato = s;
+    salvaLocale();
+    aggiornaCausale();
+    if (stato.pagamento) {
+      var r = formPag.querySelector('[name=pagamento][value="' + stato.pagamento + '"]');
+      if (r) r.checked = true;
+      aggiornaPagamento();
+    }
+    preparaFine();
+    if (!stato.pagamento) mostra('s-pagamento', true);
+    else if (!stato.ricevuta) mostraAttesa();
+    else if (!stato.questionario) mostra('s-questionario', true);
+    else mostra('s-fine', true);
+  }
+  var locale = leggiLocale();
+  if (locale && locale.bozza) {
+    ['nome', 'cognome', 'email', 'telefono'].forEach(function (k) { $(k).value = locale.bozza[k] || ''; });
+    $('consenso').checked = !!locale.bozza.consenso;
+  }
+  if (APERTE && params.get('c') && params.get('k')) {
+    // Link personale (dall'email o dalla pagina di attesa): lo stato viene dal server
+    mostra('s-caricamento', true);
+    fetch(ENDPOINT + '?azione=stato&id=' + encodeURIComponent(params.get('c')) + '&chiave=' + encodeURIComponent(params.get('k')))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j.ok) throw new Error(j.errore || 'link non valido');
+        evento('link_personale_aperto', {});
+        riprendi({ id: params.get('c'), chiave: params.get('k'), nome: j.nome, email: j.email, pagamento: j.pagamento, ricevuta: j.ricevuta, questionario: j.questionario });
+      })
+      .catch(function (err) { mostra(chiusa() ? 's-chiuso' : 's-contatti', true); mostraErrore(err); });
+  } else if (APERTE && locale && locale.stato && locale.stato.id && locale.stato.chiave) {
+    $('avviso-ripresa').hidden = false;
+    riprendi(locale.stato);
+  } else {
+    if (locale && locale.bozza && locale.bozza.nome) $('avviso-ripresa').hidden = false;
+    mostra(chiusa() ? 's-chiuso' : 's-contatti', true);
+  }
+})();
+</script>
+</body>
+</html>
